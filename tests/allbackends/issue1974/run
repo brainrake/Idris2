@@ -1,0 +1,3 @@
+. ../../testutils.sh
+
+run Issue1974.idr
