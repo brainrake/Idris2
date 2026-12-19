@@ -2,6 +2,7 @@ module Compiler.Opts.Identity
 
 import Core.CompileExpr
 import Core.Context.Log
+import Core.Termination
 import Data.Vect
 
 import Libraries.Data.List.SizeOf
@@ -151,5 +152,7 @@ setIdentity fn = do
         | Nothing => pure ()
     let Just idx = the _ $ gdef.compexpr >>= calcIdentity fn
         | Nothing => pure ()
+    IsTerminating <- checkTerminating gdef.location (Resolved fnIdx)
+        | _ => pure ()
     setFlag EmptyFC (Resolved fnIdx) (Identity idx)
     rewriteIdentityFlag (Resolved fnIdx)
